@@ -1,0 +1,10 @@
+Sample
+LargeField
+NoFields
+SingleMine
+NoMines
+SingleRow
+SingleColumn
+AllMines
+MineInMiddle
+SurroundedByMines

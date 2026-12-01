@@ -26,6 +26,14 @@ Requires JDK 17 or later to run Gradle (if JDK 17 itself isn't installed, Gradle
 
 On Windows use `gradlew.bat` instead of `./gradlew`. JUnit 5 and [ApprovalTests](https://github.com/approvals/ApprovalTests.Java) are already set up as test dependencies, if you'd rather write approval tests in JUnit than use TextTest.
 
+Sample solution
+---------------
+
+This branch has a sample solution: TextTest tests in `texttests/`, which expose the bug. Five of
+them fail until it's fixed. See [texttests/README.md](texttests/README.md). To compile and run them:
+
+    python3 build_and_test.py
+
 Detailed Requirements
 ---------------------
 

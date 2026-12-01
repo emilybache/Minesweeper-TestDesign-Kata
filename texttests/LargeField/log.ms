@@ -1,0 +1,8 @@
+917 found mine at (0, 0)
+948 found mine at (2, 1)
+948 found mine at (2, 4)
+948 found mine at (3, 3)
+949 found mine at (4, 5)
+949 found mine at (4, 6)
+949 found mine at (5, 2)
+949 found mine at (5, 13)

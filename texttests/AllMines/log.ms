@@ -1,0 +1,6 @@
+811 found mine at (0, 0)
+861 found mine at (0, 1)
+862 found mine at (0, 2)
+862 found mine at (1, 0)
+862 found mine at (1, 1)
+862 found mine at (1, 2)

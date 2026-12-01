@@ -1,0 +1,8 @@
+919 found mine at (0, 0)
+956 found mine at (0, 1)
+956 found mine at (0, 2)
+956 found mine at (1, 0)
+956 found mine at (1, 2)
+956 found mine at (2, 0)
+956 found mine at (2, 1)
+957 found mine at (2, 2)
