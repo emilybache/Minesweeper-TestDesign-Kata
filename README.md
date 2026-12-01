@@ -30,9 +30,10 @@ Sample solution
 ---------------
 
 This branch has a sample solution: TextTest tests in `texttests/`, which expose the bug. Five of
-them fail until it's fixed. See [texttests/README.md](texttests/README.md). To compile and run them:
+them fail until it's fixed. See [texttests/README.md](texttests/README.md). To compile and run them
+(needs [TextTest](https://texttest.org) installed):
 
-    python3 build_and_test.py
+    ./gradlew texttest
 
 Detailed Requirements
 ---------------------

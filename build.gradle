@@ -32,3 +32,14 @@ tasks.named('run') {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// Runs the TextTest suite in texttests/ in the console. Needs 'texttestc' on the PATH.
+// To view and approve differences, use the GUI instead: texttest -d texttests -a ms
+tasks.register('texttest', Exec) {
+    group = 'verification'
+    description = 'Compiles the program and runs the TextTest tests in texttests/.'
+    dependsOn 'classes'
+    commandLine 'texttestc', '-d', file('texttests'), '-a', 'ms', '-con'
+    // An empty stdin answers "continue" to TextTest's "Approve?" prompt for each failed test
+    standardInput = InputStream.nullInputStream()
+}

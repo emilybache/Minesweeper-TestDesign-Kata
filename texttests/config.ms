@@ -1,10 +1,9 @@
 full_name:Minesweeper
 filename_convention_scheme:standard
 
-# Runs 'java com.minesweep.MinefieldScanner', with the classes Gradle compiled
-# (see environment.ms). Compile first: ./gradlew classes (build_and_test.py does it for you).
-interpreter:java
-executable:com.minesweep.MinefieldScanner
+# The test rig runs 'java com.minesweep.MinefieldScanner' on the classes Gradle compiled.
+# Compile first: './gradlew texttest' does it for you, or './gradlew classes'.
+executable:${TEXTTEST_ROOT}/test_rig.py
 
 # The program appends to 'minesweeper.log' in its working folder (the sandbox).
 # It logs where it found each mine, which helps tell a reading bug from a counting bug.

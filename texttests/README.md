@@ -7,14 +7,17 @@ approved results.
 
 From the top folder of the repo:
 
-    python3 build_and_test.py
+    ./gradlew texttest
 
-This compiles the program with Gradle (`./gradlew classes`), then runs the tests in the console. TextTest
-runs the compiled classes (`build/classes/java/main`, see `environment.ms`), so compile again after
-changing the code. If you run TextTest yourself, compile first:
+This compiles the program, then runs the tests in the console. The build fails if any test fails.
+To view the differences and approve results, compile and then use the TextTest GUI:
 
     ./gradlew classes
     texttest -d texttests -a ms
+
+TextTest runs `test_rig.py`, which runs `java com.minesweep.MinefieldScanner` on the classes Gradle
+compiled (`build/classes/java/main`). It doesn't compile them itself, so after changing the code run
+`./gradlew classes` (or `./gradlew texttest`) before running the tests again in the GUI.
 
 ## The failing tests show the bug
 
