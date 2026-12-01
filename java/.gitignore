@@ -1,8 +1,0 @@
-*.class
-
-target/
-build/
-.gradle/
-
-*.iml
-.idea/

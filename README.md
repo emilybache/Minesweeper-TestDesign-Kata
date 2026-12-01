@@ -10,11 +10,21 @@ For the latter, the expected program output is included in 'ATOutput.txt'.
 
 The program also produces a log file when it runs: 'minesweeper.log'.
 
-The minesweeper program in the 'python' folder is buggy. For example if you give it the file 'ATInput.txt'
+The minesweeper program, written in Java, is buggy. For example if you give it the file 'ATInput.txt'
 it does not produce the expected output 'ATOutput.txt'.
 
 Your task is to create test cases to expose the bug(s), and then fix them.
 The suggestion is to use the tool 'TextTest' to create the tests.
+
+Running the program
+-------------------
+
+Requires JDK 17 or later to run Gradle (if JDK 17 itself isn't installed, Gradle downloads it automatically to compile with). From the top-level folder:
+
+    ./gradlew build
+    ./gradlew -q run < ATInput.txt
+
+On Windows use `gradlew.bat` instead of `./gradlew`. JUnit 5 and [ApprovalTests](https://github.com/approvals/ApprovalTests.Java) are already set up as test dependencies, if you'd rather write approval tests in JUnit than use TextTest.
 
 Detailed Requirements
 ---------------------

@@ -1,0 +1,16 @@
+
+**/*.iml
+**/.idea
+**/*.received.*
+**/DS_Store/*
+**/DS_Store/*
+**/.DS_Store
+
+# Java / Gradle build output
+*.class
+target/
+build/
+.gradle/
+
+# Program log output
+minesweeper.log

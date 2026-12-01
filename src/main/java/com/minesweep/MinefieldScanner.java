@@ -7,12 +7,21 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.logging.FileHandler;
+import java.util.logging.Formatter;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 
 /**
  * Scanner for minefields which returns a field with hints.
  * Created by ton on 19/01/17.
  */
 public class MinefieldScanner {
+
+    private static final Logger LOGGER = Logger.getLogger("Minefield");
+
+    /** Output uses CRLF line endings, matching ATOutput.txt and the Python version. */
+    private static final String NEWLINE = "\r\n";
 
     private int width;
 
@@ -27,7 +36,31 @@ public class MinefieldScanner {
     }
 
     public static void main(String[] args) throws IOException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        FileHandler logFile = configureLogging();
+        try {
+            scanFields(new BufferedReader(new InputStreamReader(System.in)));
+        } finally {
+            logFile.close();
+        }
+    }
+
+    /**
+     * Log to 'minesweeper.log' in the same format as the Python version: milliseconds, then the message.
+     */
+    private static FileHandler configureLogging() throws IOException {
+        FileHandler fileHandler = new FileHandler("minesweeper.log", true);
+        fileHandler.setFormatter(new Formatter() {
+            @Override
+            public String format(LogRecord record) {
+                return (record.getMillis() % 1000) + " " + formatMessage(record) + System.lineSeparator();
+            }
+        });
+        LOGGER.setUseParentHandlers(false);
+        LOGGER.addHandler(fileHandler);
+        return fileHandler;
+    }
+
+    private static void scanFields(BufferedReader reader) throws IOException {
         int count = 1;
         while (true) {
             String line = reader.readLine();
@@ -43,12 +76,16 @@ public class MinefieldScanner {
                 line = reader.readLine();
                 for (int w = 0; w < width; w++) {
                     if (line.charAt(w) == '*') {
+                        LOGGER.info("found mine at (" + h + ", " + w + ")");
                         minefieldScanner.placeMine(h, w);
                     }
                 }
             }
-            System.out.println("Field #" + count + ":");
-            System.out.println(minefieldScanner.getClues());
+            if (count > 1) {
+                System.out.print(NEWLINE);
+            }
+            System.out.print("Field #" + count + ":" + NEWLINE);
+            System.out.print(minefieldScanner.getClues());
             count++;
         }
     }
@@ -60,7 +97,7 @@ public class MinefieldScanner {
                 Optional<Marker> marker = Optional.ofNullable(clues.get(coords(h, w)));
                 cluesStr.append(marker.orElse(zero()));
             }
-            cluesStr.append("\n");
+            cluesStr.append(NEWLINE);
         }
         return cluesStr.toString();
     }
